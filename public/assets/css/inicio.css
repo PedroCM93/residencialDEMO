@@ -1,0 +1,342 @@
+@import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --title-font: "Rubik", sans-serif;
+  --text-font: "Lato", sans-serif;
+  --title-color: #1f1f1f;
+  --txt-color: #cdcdcd;
+  --top-bar_color: #f5f5f5;
+  --borderbottom-color: #3c3c3c;
+  --sysmax-blue: #65C4D9;
+  --sysmax-blue1: #6BB2DB;
+  --sysmax-orange: #EF9320;
+  --sysmax-green: #46953A;
+  --topbar-rgb: rgba(245, 245, 245, .85);
+}
+
+html {
+  background-image: url(../img/LOGOCVR-transparente1.png);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-attachment: fixed;
+}
+
+/* Mantener footer hasta abajo */
+
+.main-con {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+/* End Mantener footer hasta abajo */
+
+/* Top Bar section */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 80px;
+  overflow: hidden;
+  background: var(--topbar-rgb);
+  backdrop-filter: blur(5px);
+  border-bottom: 1px solid var(--borderbottom-color);
+  z-index: 100;
+}
+
+.container {
+  width: inherit;
+  height: inherit;
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 20px;
+}
+
+.nav {
+  width: inherit;
+  height: inherit;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.client {
+  width: auto;
+  height: inherit;
+  display: flex;  
+  justify-content: center;
+  align-items: center;  
+}
+
+.clientname {
+  display: block;  
+  font-family: var(--title-font);
+  color: var(--borderbottom-color);
+  font-weight: bold;
+  font-size: .88em;
+  text-align: center;  
+}
+
+/* Top Bar section end */
+
+
+/* Main Section */
+
+.costa-main  {
+  width: 100%;
+  height: auto;
+}
+
+.costa-con {
+  width: inherit;
+  height: inherit;
+  max-width: 800px;
+  margin: auto;  
+}
+
+.costa-box {
+  width: inherit;
+  height: 70dvh;
+  display: flex;
+  margin-top: 30px;
+  margin-bottom: 30px;
+  justify-content: space-evenly;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.box-torre {
+  width: 180px;
+  height: 180px;
+  background: var(--topbar-rgb);
+  backdrop-filter: blur(5px);
+  box-shadow: 1px 1px 3px var(--borderbottom-color);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;  
+  padding: 0 10px;
+  text-align: center;
+  transition: transform .3s ease;
+}
+
+.box-torre:hover {
+  transform: translateY(-7px);
+}
+
+.box-torre:nth-child(1) {
+  border-bottom: 5px solid var(--sysmax-blue1);
+}
+.box-torre:nth-child(2) {
+  border-bottom: 5px solid var(--sysmax-orange);
+}
+.box-torre:nth-child(3) {
+  border-bottom: 5px solid var(--sysmax-green);
+}
+
+.box-link {
+  padding: 7px 20px;
+  background-color: var(--borderbottom-color);  
+  font-family: var(--text-font);
+  font-weight: bold;
+  font-size: .88em;
+  color: var(--title-color);  
+  text-decoration: none;
+  cursor: pointer;
+  transition: all .4s ease-out;
+}
+
+.box-torre:nth-child(1) .box-link {
+  background-color: var(--sysmax-blue1);
+  outline: 1px solid var(--borderbottom-color);
+  color: var(--title-color); 
+}
+
+.box-torre:nth-child(1) .box-link:hover {
+  color: var(--top-bar_color);
+  background-color: var(--borderbottom-color);
+  outline: 1px solid var(--borderbottom-color);
+  font-weight: bold;
+}
+
+.box-torre:nth-child(2) .box-link {
+  background-color: var(--sysmax-orange);
+  outline: 1px solid var(--borderbottom-color);
+  color: var(--title-color); 
+}
+
+.box-torre:nth-child(2) .box-link:hover {
+  color: var(--top-bar_color);
+  background-color: var(--borderbottom-color);
+  outline: 1px solid var(--borderbottom-color);
+  font-weight: bold;
+}
+
+.box-torre:nth-child(3) .box-link {
+  background-color: var(--sysmax-green);
+  outline: 1px solid var(--borderbottom-color);
+  color: var(--title-color); 
+}
+
+.box-torre:nth-child(3) .box-link:hover {
+  color: var(--top-bar_color);
+  background-color: var(--borderbottom-color);
+  outline: 1px solid var(--borderbottom-color);
+  font-weight: bold;
+}
+
+/* End Main Section */
+
+.sys_title {
+  font-family: var(--title-font);
+  font-optical-sizing: auto;
+  font-weight: bold;
+  font-style: normal;
+  color: var(--title-color);
+}
+
+.sys_txt {
+  font-family: var(--text-font);
+  font-weight: 400;
+  font-style: normal;
+  font-size: 1.1em;
+  color: var(--txt-color);
+}
+
+.costa-footer {
+  width: 100%;
+  height: auto;
+  background-color: var(--borderbottom-color);
+}
+
+.footer-con {
+  width: inherit;
+  height: inherit;
+  max-width: 1200px;
+  margin: auto;
+  padding: 10px 0;
+}
+
+.footer-box {
+  width: 80%;
+  height: inherit;  
+  text-align: center;
+  margin: auto;
+  color: var(--txt-color);
+}
+
+.costa-title {
+  font-family: var(--title-font);
+  font-size: .88em;
+  padding-bottom: 5px;
+}
+
+.costa-dir, .costa-tel {
+  font-size: .88em;
+  font-family: var(--text-font);  
+}
+
+.costa-dir span {
+  font-size: .88em;
+  font-weight: bold;
+  font-family: var(--title-font);
+}
+
+.costa-email {
+  font-family: var(--text-font);
+}
+
+.costa-link {
+  text-decoration: none;
+  font-size: .88em;
+  cursor: pointer;
+  color: var(--txt-color);
+  transition: .3s ease;
+}
+
+.costa-link:hover {
+  color: var(--sysmax-blue);
+}
+
+@media (min-width: 280px) and (max-width: 425px) {
+  .container {
+    padding: 0 10px;
+  }
+
+  .costa-box {  
+  flex-direction: column;
+  }
+}
+
+@media (min-width: 426px) and (max-width: 768px) {
+  .container {
+    padding: 0;
+  }
+
+  .nav {
+    justify-content: space-around;
+  }
+}
+
+
+/* FOr the user icon toggle options */
+
+.user-toggle-icon {
+  cursor: pointer;
+  font-size: 32px;
+  color: #3c3c3c;
+}
+
+.user-toggle-icon i {
+  font-size: 32px;
+}
+
+.user-dropdown {
+  display: none;
+  position: fixed;
+  top: 70px; /* Just below your 80px header */
+  right: 30px;
+  min-width: 220px;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 12px 16px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+  text-align: center;
+  font-family: "Lato", sans-serif;
+  color: #1f1f1f;
+  z-index: 9999;
+}
+
+.user-dropdown.show {
+  display: block;
+}
+
+.username {
+  margin-bottom: 10px;
+}
+
+.logout-link {
+  display: inline-block;
+  padding: 8px 12px;
+  background: #3c3c3c;
+  color: #cdcdcd;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+.logout-link:hover {
+  background: #ef3520;
+  color: white;
+}

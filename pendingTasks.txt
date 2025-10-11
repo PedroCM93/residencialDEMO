@@ -1,0 +1,3 @@
+-- Thinks if it's necessary keep the receipts table, because a table that stores transactions is created already 
+-- Add one row to the receipts and transactions table 
+-- Build the transactions form UI 
