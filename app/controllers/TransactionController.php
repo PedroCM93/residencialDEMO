@@ -28,14 +28,12 @@ class TransactionController{
 
     // Store the nmaintenance quota data into the transactions table
     public function newMaintenanceTransaction(): void{
-        $maintenanceData = $_GET;
-        $towerNumber = $maintenanceData['TOWER'];
+        $maintenanceData = $_POST;
         $result = $this->myTransaction->maintenanceTransaction( $maintenanceData );
-        if( $result === true ){
+        if( $result ){
             echo json_encode([
                 "success" => true,
-                "message" => "Transacción realizada con éxito!",
-                "location" => "?controller=transaction&method=index&tower=$towerNumber"
+                "message" => "Transacción realizada con éxito!"
             ]);
         }
         else{
@@ -46,10 +44,23 @@ class TransactionController{
         }
     }
 
-    
 
-
-
+    public function test(): void{ 
+        $data = $_POST;
+        $result = $this->myTransaction->testMethod( $data );
+        if( $result ){
+            echo json_encode([
+                "success" => true,
+                "message" => "Transacción realizada con éxito!"
+            ]);
+        }
+        else{
+            echo json_encode([
+                "success" => false,
+                "message" => "No se pudo realizar la transacción"
+            ]);
+        }
+    }
 
 }
 

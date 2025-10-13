@@ -129,6 +129,14 @@ class Transaction{
         
     }
 
+
+    public function testMethod( array $data ): bool{
+        $name = $data['name'];
+        $insertData = " INSERT INTO testtransaction ( NAME ) VALUES( ? ) ";
+        $stmt = $this->connection->prepare( $insertData );
+        return $stmt->execute( [ $name ] );
+    }
+
 }
 
 ?>

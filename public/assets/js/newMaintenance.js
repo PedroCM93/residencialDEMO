@@ -1,21 +1,4 @@
 document.addEventListener("DOMContentLoaded", function () {
-    // ---- Helpers ----
-    function fetchOwnersAndFill(tower) {
-        const ownersSelector = document.querySelector("#selectedOwner");
-        if (!ownersSelector) return; // exit if element not present
-
-        fetch("index.php?controller=owner&method=getOwners", {
-            method: "POST",
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: new URLSearchParams({ tower: tower })
-        })
-        .then(response => response.text())
-        .then(owners => {
-            ownersSelector.innerHTML = owners;
-        })
-        .catch(err => console.error("Fetch owners failed:", err));
-    }
-
     // ---- Get URL parameters ----
     const params = new URLSearchParams(window.location.search);
     const tower = parseInt(params.get("tower"));
@@ -62,47 +45,78 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-// ---- Form submit ----
-const newTransactionForm = document.querySelector("#newMaintenanceForm");
-newTransactionForm.addEventListener("submit", function (e) {
-    e.preventDefault();
-    
-    let ownerId;
-    const allOwnersChecked = document.querySelector('#ownersSelected').checked;
-    
-    if( allOwnersChecked ){
-        ownerId = "";
-    }
-    else{
-        ownerId = parseInt(document.querySelector("#selectedOwner").value);
-    }
-    
-    let firstDate = String(document.querySelector("#firstDate").value) + "-01";
-    let secondDate = String(document.querySelector("#secondDate").value) + "-01";
-    let totalAmount = document.querySelector("#totalAmount").value;
-    totalAmount = Math.abs(parseFloat(totalAmount.replace(/[^0-9.-]+/g, "")));
 
-    const params = new URLSearchParams(window.location.search);
-    const towerNumber = parseInt(params.get("tower"));
 
-    // USAR GET EN LUGAR DE POST
-    const url = `index.php?controller=transaction&method=newMaintenanceTransaction&AMOUNT=${totalAmount}&APPLIED_DATE=${firstDate}&LIMIT_DATE=${secondDate}&TOWER=${towerNumber}&OWNER=${ownerId}`;
+
+    // ---- Form submit ----
+    const newTransactionForm = document.querySelector("#newMaintenanceForm");
+    newTransactionForm.addEventListener("submit", function (e) {
+    // This method will send one variable called towerNumber to the controller
+        e.preventDefault(); // Prevent the default form submission
+        
+        var test = "Hola mundo!";
+        fetch("index.php?controller=transaction&method=test",{
+            method: "POST",
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body: new URLSearchParams({ name: test })
+        })
+        .then(response => response.json())  
+        .then(data => {
+            if(data.success){
+                showAlertWithRedirect("Éxito", data.message, `index.php?controller=transaction&method=index&tower=${tower}`);
+            }
+            else{
+                showAlert("Error", data.message, "error");
+            }
+        })
+        .catch(error => {
+            console.error("Error:", error); 
+            showAlert("Error", "Ocurrió un error al procesar la solicitud.", "error");
+        });
+
+        /*
+        let ownerId;
+        const allOwnersChecked = document.querySelector('#ownersSelected').checked;
     
-    fetch(url, {
-        method: "GET"  // CAMBIADO A GET
-    })
-    .then(response => response.json())
-    .then(data => {
-        if(data.success){
-            const form = e.target;
-            form.reset();
-            showAlertWithRedirect("Cuota de mantenimiento aplicada!", data.message, data.location);
+        if( allOwnersChecked ){
+            ownerId = "";
         }
         else{
-            showAlert("Hubo un error", data.message);
+            ownerId = parseInt(document.querySelector("#selectedOwner").value);
         }
+        
+        let firstDate = String(document.querySelector("#firstDate").value) + "-01";
+        let secondDate = String(document.querySelector("#secondDate").value) + "-01";
+        let totalAmount = document.querySelector("#totalAmount").value;
+        totalAmount = Math.abs(parseFloat(totalAmount.replace(/[^0-9.-]+/g, "")));
+        
+        const formData = new FormData(newTransactionForm);
+        formData.append("TOWER", tower);
+        formData.append("OWNER", ownerId);
+        formData.append("APPLIED_DATE", firstDate);
+        formData.append("LIMIT_DATE", secondDate);
+        formData.append("AMOUNT", totalAmount);   
+        // Fetch request with POST method to send the form data
+        fetch("index.php?controller=transaction&method=newMaintenanceTransaction", {
+            method: "POST",
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                showAlertWithRedirect("Éxito", data.message, `index.php?controller=transaction&method=index&tower=${tower}`);
+            } else {
+                showAlert("Error", data.message, "error");
+            }   
+        })
+        .catch(error => {
+            console.error("Error:", error);
+            showAlert("Error", "Ocurrió un error al procesar la solicitud.", "error");
+        });
+        */
     });
-});
 });
 
 
@@ -133,4 +147,21 @@ function showAlertWithRedirect( alertTitle, alertMessage, locationRoute ){
             location.href = locationRoute;
         }
     });
+}
+
+
+function fetchOwnersAndFill(tower) {
+    const ownersSelector = document.querySelector("#selectedOwner");
+    if (!ownersSelector) return; // exit if element not present
+
+    fetch("index.php?controller=owner&method=getOwners", {
+        method: "POST",
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({ tower: tower })
+    })
+    .then(response => response.text())
+    .then(owners => {
+        ownersSelector.innerHTML = owners;
+    })
+    .catch(err => console.error("Fetch owners failed:", err));
 }
