@@ -27,6 +27,7 @@
     <!-- CUSTOM JS -->
     <script src="../public/assets/js/partnersReceipts.js"></script>
     <script src="../public/assets/js/newMaintenance.js"></script>
+    <script src="../public/assets/js/newPayment.js"></script>
     <!-- SweetAlert2 -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     
@@ -44,6 +45,7 @@
                     include_once("modals/partnersReceiptsModal.php");
                     include_once("modals/newTransactionModal.php");
                     include_once("modals/newMaintenanceModal.php");
+                    include_once("modals/newPaymentModal.php");
                 ?>
                 <h2 class="text-center">Propietarios de la torre <?= $towerNumber ?></h2>
 
@@ -75,7 +77,7 @@
                                             <button type='button' data-partnerid='$partnerId' class='btn btn-info' data-bs-toggle='modal' data-bs-target='#partnerReceiptsModal'>
                                                 <i class='far fa-eye'></i> Ver
                                             </button>
-                                            <button type='button' data-partnerid='$partnerId' class='btn btn-success' data-bs-toggle='modal' data-bs-target='#partnerReceiptsModal'>
+                                            <button type='button' data-partnerid='$partnerId' class='btn btn-success newPaymentButton' data-bs-toggle='modal' data-bs-target='#newPaymentModal'>
                                                 <i class='fas fa-dollar-sign' ></i> Abonar pago
                                             </button>
                                         </td>

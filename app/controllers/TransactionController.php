@@ -33,7 +33,7 @@ class TransactionController{
         if( $result ){
             echo json_encode([
                 "success" => true,
-                "message" => "Transacción realizada con éxito!"
+                "message" => "Cuota implementada con éxito!"
             ]);
         }
         else{
@@ -44,23 +44,25 @@ class TransactionController{
         }
     }
 
-
-    public function test(): void{ 
-        $data = $_POST;
-        $result = $this->myTransaction->testMethod( $data );
+    public function newPaymentTransaction(): void{
+        $paymentData = $_POST;
+        $result = $this->myTransaction->newPaymentTransaction( $paymentData );
         if( $result ){
             echo json_encode([
                 "success" => true,
-                "message" => "Transacción realizada con éxito!"
+                "message" => "Abono realizado con éxito!"
             ]);
         }
         else{
             echo json_encode([
                 "success" => false,
-                "message" => "No se pudo realizar la transacción"
+                "message" => "No se pudo realizar el abono"
             ]);
         }
     }
+
+
+
 
 }
 

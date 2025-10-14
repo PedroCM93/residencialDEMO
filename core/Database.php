@@ -16,10 +16,10 @@ class Database{
         $databaseName = "PROYECTOCV";
         $charset = "utf8";*/
 
-        $host = "localhost";
+        $host = "127.0.0.1";
         $user = "root";
         $password = "";
-        $databaseName = "cvbd";
+        $databaseName = "costabd";
         $charset = "utf8";
         $options = [
             PDO:: ATTR_ERRMODE => PDO:: ERRMODE_EXCEPTION,

@@ -113,7 +113,7 @@ class Transaction{
             $insertNewMaintenanceQuery = "    INSERT INTO TRANSACTIONS ( TYPE , OWNER, CONCEPT, DATE, TIME, AMOUNT, BANK_ACCOUNT, OBSERVATIONS, PAYMENT_METHOD, CHARGE, DISCOUNT, DOCUMENT_TYPE, APPLIED_DATE, LIMIT_DATE)
                                             VALUES( ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? ,? , ? ) ";
             $stmt = $this->connection->prepare( $insertNewMaintenanceQuery );
-            $result = $stmt->execute( [ 1, $data['OWNER'], 'Cuota de mantenimiento', date('Y-m-d'), date('H:s'), $data['AMOUNT'], 1, "CDM", 1, 0, 0, 1, $data['APPLIED_DATE'], $data['LIMIT_DATE'] ] );
+            $result = $stmt->execute( [ 2, $data['OWNER'], 'Cuota de mantenimiento', date('Y-m-d'), date('H:s'), $data['AMOUNT'], 1, "CDM", 1, 0, 0, 1, $data['APPLIED_DATE'], $data['LIMIT_DATE'] ] );
             return $result;
         }
         else{ // I<f the maintenance quota applies for all the owners, then will do for all the owners by tower
@@ -122,19 +122,17 @@ class Transaction{
                             $insertNewMaintenanceQuery = "    INSERT INTO TRANSACTIONS ( TYPE , OWNER, CONCEPT, DATE, TIME, AMOUNT, BANK_ACCOUNT, OBSERVATIONS, PAYMENT_METHOD, CHARGE, DISCOUNT, DOCUMENT_TYPE, APPLIED_DATE, LIMIT_DATE)
                                             VALUES( ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? ,? , ? ) ";
                 $stmt = $this->connection->prepare( $insertNewMaintenanceQuery );
-                $result = $stmt->execute( [ 1, $owner, 'Cuota de mantenimiento', date('Y-m-d'), date('H:s'), $data['AMOUNT'], 1, "CDM", 1, 0, 0, 1, $data['APPLIED_DATE'], $data['LIMIT_DATE'] ] );
+                $result = $stmt->execute( [ 2, $owner, 'Cuota de mantenimiento', date('Y-m-d'), date('H:s'), $data['AMOUNT'], 1, "CDM", 1, 0, 0, 1, $data['APPLIED_DATE'], $data['LIMIT_DATE'] ] );
             endforeach;
             return true;
         }
-        
     }
 
-
-    public function testMethod( array $data ): bool{
-        $name = $data['name'];
-        $insertData = " INSERT INTO testtransaction ( NAME ) VALUES( ? ) ";
-        $stmt = $this->connection->prepare( $insertData );
-        return $stmt->execute( [ $name ] );
+    public function newPaymentTransaction( array $data ) : bool{
+        $insertNewPaymentQuery = "    INSERT INTO TRANSACTIONS ( TYPE , OWNER, CONCEPT, DATE, TIME, AMOUNT, BANK_ACCOUNT, OBSERVATIONS, PAYMENT_METHOD, CHARGE, DISCOUNT, DOCUMENT_TYPE, INSTALLMENTS)
+                                        VALUES( ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? ,? ) ";
+        $stmt = $this->connection->prepare( $insertNewPaymentQuery );
+        return $stmt->execute( [ 1, $data['OWNER'], $data['CONCEPT'], date('Y-m-d'), date('H:s'), $data['AMOUNT'], $data['BANK_ACCOUNT'], $data['OBSERVATIONS'], $data['PAYMENT_METHOD'], 0, null, $data['DOCUMENT_TYPE'], $data['INSTALLMENTS'] ] );           
     }
 
 }

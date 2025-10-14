@@ -48,41 +48,19 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 
-    // ---- Form submit ----
+    // To make a new maintance quota transaction
     const newTransactionForm = document.querySelector("#newMaintenanceForm");
     newTransactionForm.addEventListener("submit", function (e) {
-    // This method will send one variable called towerNumber to the controller
         e.preventDefault(); // Prevent the default form submission
         
-        var test = "Hola mundo!";
-        fetch("index.php?controller=transaction&method=test",{
-            method: "POST",
-            headers: {
-                'Content-Type': 'application/x-www-form-urlencoded',
-            },
-            body: new URLSearchParams({ name: test })
-        })
-        .then(response => response.json())  
-        .then(data => {
-            if(data.success){
-                showAlertWithRedirect("Éxito", data.message, `index.php?controller=transaction&method=index&tower=${tower}`);
-            }
-            else{
-                showAlert("Error", data.message, "error");
-            }
-        })
-        .catch(error => {
-            console.error("Error:", error); 
-            showAlert("Error", "Ocurrió un error al procesar la solicitud.", "error");
-        });
-
-        /*
+        // Get the form values 
         let ownerId;
         const allOwnersChecked = document.querySelector('#ownersSelected').checked;
-    
+        // If all owners is checked, send an empty string to indicate that
         if( allOwnersChecked ){
             ownerId = "";
         }
+        // If not, get the selected owner id
         else{
             ownerId = parseInt(document.querySelector("#selectedOwner").value);
         }
@@ -90,8 +68,9 @@ document.addEventListener("DOMContentLoaded", function () {
         let firstDate = String(document.querySelector("#firstDate").value) + "-01";
         let secondDate = String(document.querySelector("#secondDate").value) + "-01";
         let totalAmount = document.querySelector("#totalAmount").value;
-        totalAmount = Math.abs(parseFloat(totalAmount.replace(/[^0-9.-]+/g, "")));
+        totalAmount = Math.abs(parseFloat(totalAmount.replace(/[^0-9.-]+/g, ""))); // Remove any non-numeric characters and convert to float
         
+        // Construct a FormData object to send the form data
         const formData = new FormData(newTransactionForm);
         formData.append("TOWER", tower);
         formData.append("OWNER", ownerId);
@@ -115,7 +94,7 @@ document.addEventListener("DOMContentLoaded", function () {
             console.error("Error:", error);
             showAlert("Error", "Ocurrió un error al procesar la solicitud.", "error");
         });
-        */
+        
     });
 });
 

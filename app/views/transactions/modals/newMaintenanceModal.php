@@ -7,7 +7,7 @@
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
       </div>
 
-      <form id="newMaintenanceForm" method="POST">
+      <form id="newMaintenanceForm">
                     <div class="modal-body">
                         <div class="container mt-5">
                             <!-- First empty row -->
