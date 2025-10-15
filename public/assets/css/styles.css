@@ -26,7 +26,7 @@ html {
 /* Mantener footer hasta abajo */
 
 .main-con {
-  min-height: 100dvh;
+  min-height: 88dvh;
   display: grid;
   grid-template-rows: auto 1fr auto;
 }
@@ -76,7 +76,8 @@ html {
   color: var(--borderbottom-color);
   font-weight: bold;
   font-size: 1.2em;
-  text-align: center;  
+  text-align: center;
+  margin-bottom: 0 !important;
 }
 
 /* Top Bar section end */
@@ -87,6 +88,10 @@ html {
 .costa-main  {
   width: 100%;
   height: auto;
+  background-image: url(../img/CVR1.jpg);
+  background-position: top center;
+  background-repeat: no-repeat;
+  background-size: cover;
 }
 
 .costa-con {
@@ -175,7 +180,7 @@ html {
 }
 
 .footer-box {
-  width: 80%;
+  width: 65%;
   height: inherit;  
   text-align: center;
   margin: auto;
@@ -190,17 +195,13 @@ html {
 
 .costa-dir, .costa-tel {
   font-size: .88em;
-  font-family: var(--text-font);  
+  font-family: var(--text-font);
 }
 
 .costa-dir span {
   font-size: .88em;
   font-weight: bold;
   font-family: var(--title-font);
-}
-
-.costa-email {
-  font-family: var(--text-font);
 }
 
 .costa-link {

@@ -47,7 +47,7 @@
                     include_once("modals/newMaintenanceModal.php");
                     include_once("modals/newPaymentModal.php");
                 ?>
-                <h2 class="text-center">Propietarios de la torre <?= $towerNumber ?></h2>
+                <h3 class="text-center">PROPIETARIOS TORRE <?= $towerNumber ?></h3>
 
                 <div class="text-left mb-3">
                     <!--<button class="btn btn-success text-white"  data-bs-toggle="modal" data-bs-target="#newTransactionModal">  
