@@ -26,6 +26,10 @@ html {
   background-size: contain;
 }
 
+body {
+  padding: 0 !important;
+}
+
 /* Mantener footer hasta abajo */
 
 .main-con {
@@ -80,7 +84,8 @@ html {
   color: var(--borderbottom-color);
   font-weight: bold;
   font-size: 1.2em;
-  text-align: center;  
+  text-align: center;
+  margin-bottom: 0 !important; 
 }
 
 /* Top Bar section end */
@@ -91,6 +96,8 @@ html {
 .costa-main  {
   width: 100%;
   height: auto;
+  max-width: 1200px;
+  margin: 20px auto;
 }
 
 .costa-con {
