@@ -88,10 +88,11 @@ html {
 .costa-main  {
   width: 100%;
   height: auto;
-  background-image: url(../img/CVR1.jpg);
-  background-position: top center;
+  background-image: url(../img/Costa_VIctoria_Noche.jpeg);
+  background-position: 50% 20%;
   background-repeat: no-repeat;
   background-size: cover;
+  background-attachment: fixed;
 }
 
 .costa-con {
