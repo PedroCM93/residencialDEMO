@@ -8,8 +8,7 @@
   <link rel="stylesheet" href="../public/assets/css/bootstrap.min.css">
   <title>COSTA VICTORIA RESORT</title>
 </head>
-  <body>
-    <div class="main-con">
+  <body>    
       <header class="topbar">
         <div class="container">
           <div class="nav">
@@ -51,7 +50,6 @@
           </div>
         </div>
       </footer>    
-    </div>    
     <!-- <script src="../public/assets/js/three.min.js"></script>
     <script src="../public/assets/js/vanta.clouds.min.js"></script>
     <script>

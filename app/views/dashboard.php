@@ -62,8 +62,7 @@
                     <h3 class="costa-title">CONDOMINIO COSTA VICTORIA</h3>
                     <p class="costa-dir">   Av. Costera Miguel Alemán 3347, Colonia Icacos-Base Naval, Acapulco, Gro.
                                             C.P. 39860 
-                    <p class="costa-tel">Tel. 7444698966</p>            
-                    <p class="costa-email"><a href="mailto:sistemas@costavicresort.com" class="costa-link"> sistemas@costavicresort.com</a></p>
+                    <p class="costa-tel">Tel. 7444698966 | sistemas@costavicresort.com</p>                   
                 </div>
             </div>
       </footer>    

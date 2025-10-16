@@ -214,21 +214,19 @@ body {
   font-family: var(--title-font);
   font-size: .88em;
   padding-bottom: 5px;
+  margin-bottom: 0 !important;
 }
 
 .costa-dir, .costa-tel {
   font-size: .88em;
-  font-family: var(--text-font);  
+  font-family: var(--text-font);
+  margin-bottom: 0 !important; 
 }
 
 .costa-dir span {
   font-size: .88em;
   font-weight: bold;
   font-family: var(--title-font);
-}
-
-.costa-email {
-  font-family: var(--text-font);
 }
 
 .costa-link {

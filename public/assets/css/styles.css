@@ -19,14 +19,10 @@
   --sysmax-green: #46953A;
 }
 
-html {
-  background-color: var(--sysmax-blue1);
-}
-
 /* Mantener footer hasta abajo */
 
 .main-con {
-  min-height: 88dvh;
+  min-height: 100dvh;
   display: grid;
   grid-template-rows: auto 1fr auto;
 }
@@ -104,10 +100,8 @@ html {
 
 .costa-box {
   width: inherit;
-  height: auto;
-  display: flex;
-  margin-top: 30px;
-  margin-bottom: 30px;
+  height: 88dvh;
+  display: flex;  
   justify-content: center;
   align-items: center;
   flex-wrap: wrap;
@@ -192,11 +186,13 @@ html {
   font-family: var(--title-font);
   font-size: .88em;
   padding-bottom: 5px;
+  margin-bottom: 0 !important;
 }
 
 .costa-dir, .costa-tel {
   font-size: .88em;
   font-family: var(--text-font);
+  margin-bottom: 0 !important;
 }
 
 .costa-dir span {
