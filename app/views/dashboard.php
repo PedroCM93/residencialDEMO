@@ -28,44 +28,42 @@
                         <i class='bx bx-user-circle'></i>
                     </div>
                 </div>
-        </div>
             </header>
-
-        <div class="user-dropdown" id="userDropdown">
-            <p class="username"><strong><?= $_SESSION['userName']; ?></strong></p>
-            <a href="?controller=app&method=logOut" class="logout-link">Cerrar sesión</a>
-        </div>
-        <main class="costa-main">
-            <div class="costa-con">          
-                <div class="costa-box">
-                    <div class="box-torre">
-                        <h3 class="costa-title">TORRE 1000</h3>
-                            <i class='bx bx-log-in bx-lg' style='color:#3c3c3c'></i>           
-                            <a href="?method=openDashboard&towerNumber=1000" class="box-link">INGRESAR</a>
-                    </div>
-                    <div class="box-torre">
-                        <h3 class="costa-title">TORRE 2000</h3>
-                        <i class='bx bx-log-in bx-lg' style='color:#3c3c3c'></i>              
-                        <a href="?method=openDashboard&towerNumber=2000" class="box-link">INGRESAR</a>
-                    </div>
-                    <div class="box-torre">
-                        <h3 class="costa-title">TORRE 3000</h3>
-                        <i class='bx bx-log-in bx-lg' style='color:#3c3c3c'></i>             
-                        <a href="?method=openDashboard&towerNumber=3000" class="box-link">INGRESAR</a>
+            <div class="user-dropdown" id="userDropdown">
+                <p class="username"><strong><?= $_SESSION['userName']; ?></strong></p>
+                <a href="?controller=app&method=logOut" class="logout-link">Cerrar sesión</a>
+            </div>
+            <main class="costa-main">
+                <div class="costa-con">          
+                    <div class="costa-box">
+                        <div class="box-torre">
+                            <h3 class="costa-title">TORRE 1000</h3>
+                                <i class='bx bx-log-in bx-lg' style='color:#3c3c3c'></i>           
+                                <a href="?method=openDashboard&towerNumber=1000" class="box-link">INGRESAR</a>
+                        </div>
+                        <div class="box-torre">
+                            <h3 class="costa-title">TORRE 2000</h3>
+                            <i class='bx bx-log-in bx-lg' style='color:#3c3c3c'></i>              
+                            <a href="?method=openDashboard&towerNumber=2000" class="box-link">INGRESAR</a>
+                        </div>
+                        <div class="box-torre">
+                            <h3 class="costa-title">TORRE 3000</h3>
+                            <i class='bx bx-log-in bx-lg' style='color:#3c3c3c'></i>             
+                            <a href="?method=openDashboard&towerNumber=3000" class="box-link">INGRESAR</a>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </main>
-        <footer class="costa-footer">
-            <div class="footer-con">
-                <div class="footer-box">
-                    <h3 class="costa-title">CONDOMINIO COSTA VICTORIA</h3>
-                    <p class="costa-dir">   Av. Costera Miguel Alemán 3347, Colonia Icacos-Base Naval, Acapulco, Gro.
-                                            C.P. 39860 
-                    <p class="costa-tel">Tel. 7444698966 | sistemas@costavicresort.com</p>                   
+            </main>
+            <footer class="costa-footer">
+                <div class="footer-con">
+                    <div class="footer-box">
+                        <h3 class="costa-title">CONDOMINIO COSTA VICTORIA</h3>
+                        <p class="costa-dir">   Av. Costera Miguel Alemán 3347, Colonia Icacos-Base Naval, Acapulco, Gro.
+                                                C.P. 39860 
+                        <p class="costa-tel">Tel. 7444698966 | sistemas@costavicresort.com</p>                   
+                    </div>
                 </div>
-            </div>
-      </footer>    
-        </div>    
+            </footer>
+        </div>   
     </body>
 </html>
