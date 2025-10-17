@@ -63,7 +63,7 @@
   height: 60px;
   display: flex;
   justify-content: center;
-  align-items: center;  
+  align-items: center;
 }
 
 .clientname {
@@ -73,7 +73,7 @@
   font-weight: bold;
   font-size: 1.2em;
   text-align: center;
-  margin-bottom: 0 !important;
+  margin-bottom: 0 !important;  
 }
 
 /* Top Bar section end */
