@@ -3,7 +3,7 @@
   <div class="modal-dialog modal-dialog-centered modal-lg draggable-modal-dialog">
     <div class="modal-content" id="newTransactionModalContent">
       <div class="modal-header py-3 draggable-handle">
-        <h5 class="modal-title text-primary" id="newMaintanceModalLabel">Nueva cuota de mantenimiento</h5>
+        <h6 class="modal-title text-primary text-uppercase" id="newMaintanceModalLabel"><strong>Nueva cuota de mantenimiento</strong></h6>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
       </div>
 
@@ -14,7 +14,7 @@
                             <div class="row mb-3">
                                 <div class="form-check form-switch col-md-12">
                                     <input class="form-check-input" type="checkbox" role="switch" id="ownersSelected" checked>
-                                    <label class="form-check-label text-body" for="switchCheckChecked">Aplicar a todos los propietarios de la torre </label>
+                                    <label class="form-check-label text-body font-weight-bold" for="switchCheckChecked">Aplicar a todos los propietarios de la torre </label>
                                 </div>
                             </div>
                             <!-- Second empty row -->
