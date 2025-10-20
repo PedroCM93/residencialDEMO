@@ -61,6 +61,7 @@
                     $partnersNumber = count( $partners );
                     if( $partnersNumber > 0 ): 
                 ?>
+                <div class="table-responsive">
                     <table id="partnersReceiptsTable" class="table table-hover">
                         <thead class="table-primary">
                             <th class="text-center">Nombre del socio</th>
@@ -87,6 +88,7 @@
                     ?>
                         </tbody>
                     </table>
+                </div>             
                     <?php
                     else:
                         echo "<h2>No existen socios registrados aún.</h2>";
