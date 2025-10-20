@@ -5,7 +5,7 @@
     <div class="modal-content">
       <!-- Modal Header -->
       <div class="modal-header">
-        <h4 class="modal-title w-100 text-center" id="newPaymentModalTitle">Realizar abono</h4>
+        <h4 class="modal-title w-100 text-center text-uppercase" id="newPaymentModalTitle">Realizar abono</h4>
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
       <!-- Modal body -->
@@ -79,7 +79,7 @@
                 </div>
             </div>
             
-            <button type="submit" class="btn btn-success w-100">Realizar Pago</button>
+            <button type="submit" class="btn btn-primary">Realizar Pago</button>
         </form>
 
       <!-- End of the form -->

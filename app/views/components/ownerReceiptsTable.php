@@ -22,12 +22,12 @@
                     <td>$documentType</td>
                     <td>$paymentDate</td>
                     <td>
-                        <button class='btn btn-success btnReceiptExcel' data-receiptid='$folio' >
+                        <button class='btn btn-success btn-sm btnReceiptExcel' data-receiptid='$folio' >
                             <i class='fas fa-file-excel'></i> Descargar
                         </button>
                     </td>
                     <td>
-                        <button class='btn btn-primary'>
+                        <button class='btn btn-primary btn-sm'>
                             <i class='fas fa-pencil'></i> Editar
                         </button>
                     </td>";

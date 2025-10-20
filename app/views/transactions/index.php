@@ -75,10 +75,10 @@
                             echo "<tr>
                                         <td>$partnerName</td>
                                         <td class='text-center'>
-                                            <button type='button' data-partnerid='$partnerId' class='btn btn-info' data-bs-toggle='modal' data-bs-target='#partnerReceiptsModal'>
+                                            <button type='button' data-partnerid='$partnerId' class='btn btn-default btn-sm' data-bs-toggle='modal' data-bs-target='#partnerReceiptsModal'>
                                                 <i class='far fa-eye'></i> Ver
                                             </button>
-                                            <button type='button' data-partnerid='$partnerId' class='btn btn-success newPaymentButton' data-bs-toggle='modal' data-bs-target='#newPaymentModal'>
+                                            <button type='button' data-partnerid='$partnerId' class='btn btn-success btn-sm newPaymentButton' data-bs-toggle='modal' data-bs-target='#newPaymentModal'>
                                                 <i class='fas fa-dollar-sign' ></i> Abonar pago
                                             </button>
                                         </td>
