@@ -1,5 +1,6 @@
 <!-- Table for displaying owner receipts -->
-<table id="ownerReceiptsTable" class="table table-hover">
+<div class="table-responsive">
+    <table id="ownerReceiptsTable" class="table table-hover">
     <thead>
         <tr>
             <th>Folio</th>
@@ -34,3 +35,4 @@
         ?>
     </tbody>
 </table>
+</div>
