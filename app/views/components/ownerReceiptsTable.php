@@ -4,7 +4,7 @@
     <thead>
         <tr>
             <th>Folio</th>
-            <th>Tipo de documento</th>
+            <th>Tipo</th>
             <th>Fecha</th>
             <th>Documento</th>
             <th>Acciones</th>
