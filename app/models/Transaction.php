@@ -30,14 +30,12 @@ class Transaction{
     }
 
     public function getOwnerReceipts( int $ownerId ): ?array {
-        /*$getOwnerReceiptsQuery = " SELECT * FROM Recibo WHERE ClavePropietario = ? ";*/
-        /*$getOwnerReceiptsQuery = "  SELECT * FROM GETOWNERRECEIPTS
-                                    WHERE OWNERID = ?";*/
-        $getOwnerReceiptsQuery = "  SELECT	T.ID AS FOLIO, D.ABBREVIATION AS DOCUMENTTYPE, T.DATE AS PAYMENTDATE,
+        // Get all the receipts for one owner by its ID, and only the payments ( TYPE = 1 ) not the debts
+        $getOwnerReceiptsQuery = "  SELECT	T.ID AS FOLIO, D.ABBREVIATION AS DOCUMENTTYPE, T.DATE AS PAYMENTDATE, T.AMOUNT AS AMOUNT,
 		                            D.DOCUMENT AS DOCUMENT
                                     FROM TRANSACTIONS T
                                     INNER JOIN DOCUMENTS D ON D.ID = T.DOCUMENT_TYPE 
-                                    WHERE T.OWNER =  ? ";
+                                    WHERE T.OWNER =  ? AND T.TYPE = 1";
         $stmt = $this->connection->prepare( $getOwnerReceiptsQuery );
         $stmt->execute( [ $ownerId ]);
         return $stmt->fetchAll() ?? null;
@@ -68,21 +66,15 @@ class Transaction{
 
     // Edit one folio based in the Folio number of it
     public function edit( array $data, int $receiptFolio ): bool {
-        $editReceiptQuery = "   UPDATE Recibo
-                                SET ClaveDocumento = ? , Estatus= ?, Fecha= ? , DiasVencen = ? , FechaVence = ?, ClavePropietario = ?, Divisa = ?, TipoCambio = ?, Subtotal= ?, 
-                                    Descuento = ? , Total= ?, TotalPartidas= ?, Notas= ?, Elaborado= ?, Recargo= ?, DescuentoPago= ?, Saldo= ?, Cargo = ? , Propiedad= ?, 
-                                    Consecutivo = ?, FechaRecargo= ?, abonos= ?, FechaAbono= ?, RecargosAcumulados = ?, SaldoInsoluto = ?, SaldoRecargo = ?
-                                WHERE Folio = ?";
+        $editReceiptQuery = " UPDATE TRANSACTIONS 
+                                SET AMOUNT = ?, OBSERVATIONS = ? 
+                                WHERE ID = ? ";
         $stmt = $this->connection->prepare( $editReceiptQuery );
-        return $stmt->execute( [    $data['ClaveDocumento'], $data['Estatus'], $data['Fecha'], $data['DiasVencen'], $data['FechaVence'], $data['ClavePropietario'], $data['Divisa'], 
-                                    $data['TipoCambio'],$data['Subtotal'],$data['Descuento'], $data['Total'],$data['TotalPartidas'],$data['Notas'],
-                                    $data['Elaborado'], $data['Recargo'],$data['DescuentoPago'],$data['Saldo'],$data['Cargo'],$data['Propiedad'],$data['Consecutivo'],
-                                    $data['FechaRecargo'],$data['abonos'],$data['FechaAbono'],$data['RecargosAcumulados'],$data['SaldoInsoluto'],$data['SaldoRecargo'],
-                                    $receiptFolio ] );
+        return $stmt->execute( [ $data['amount'], $data['observations'], $receiptFolio ] );    
     }
     // Delete one receipt with the folio number of it 
     public function delete( int $receiptFolio ): bool{
-        $deleteReceiptQuery = " DELETE FROM Recibo WHERE Folio = ?";
+        $deleteReceiptQuery = " DELETE FROM TRANSACTIONS WHERE ID = ? ";
         $stmt = $this->connection->prepare( $deleteReceiptQuery );
         return $stmt->execute( [ $receiptFolio ] );
     }
@@ -100,7 +92,7 @@ class Transaction{
     }
     // To get a receipt by the folio number
     public function findByFolio( int $receiptFolio ): ?array{
-        $findByFolioQuery = "   SELECT * FROM Recibo WHERE Folio = ? ";
+        $findByFolioQuery = " SELECT * FROM TRANSACTIONS WHERE ID = ? ";
         $stmt = $this->connection->prepare( $findByFolioQuery );
         $stmt->execute( [ $receiptFolio ] );
         return $stmt->fetch() ?? null;
@@ -129,10 +121,19 @@ class Transaction{
     }
 
     public function newPaymentTransaction( array $data ) : bool{
-        $insertNewPaymentQuery = "    INSERT INTO TRANSACTIONS ( TYPE , OWNER, CONCEPT, DATE, TIME, AMOUNT, BANK_ACCOUNT, OBSERVATIONS, PAYMENT_METHOD, CHARGE, DISCOUNT, DOCUMENT_TYPE, INSTALLMENTS)
-                                        VALUES( ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? ,? ) ";
+        $insertNewPaymentQuery = "    INSERT INTO TRANSACTIONS ( TYPE , OWNER, DEBT_CONCEPT, DATE, TIME, AMOUNT, BANK_ACCOUNT, OBSERVATIONS, PAYMENT_METHOD, CHARGE, DISCOUNT, DOCUMENT_TYPE, INSTALLMENTS, CONCEPT )
+                                        VALUES( ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? ,?, ? ) ";
         $stmt = $this->connection->prepare( $insertNewPaymentQuery );
-        return $stmt->execute( [ 1, $data['OWNER'], $data['CONCEPT'], date('Y-m-d'), date('H:s'), $data['AMOUNT'], $data['BANK_ACCOUNT'], $data['OBSERVATIONS'], $data['PAYMENT_METHOD'], 0, null, $data['DOCUMENT_TYPE'], $data['INSTALLMENTS'] ] );           
+        return $stmt->execute( [ 1, $data['OWNER'], $data['CONCEPT'], date('Y-m-d'), date('H:s'), $data['AMOUNT'], $data['BANK_ACCOUNT'], $data['OBSERVATIONS'], $data['PAYMENT_METHOD'], 0, null, $data['DOCUMENT_TYPE'], $data['INSTALLMENTS'], " " ] );           
+    }
+
+    public function getOwnerDebts( int $ownerId ): ?array{
+        // Get all the debt concepts for one owner by its ID
+        $getOwnerDebtQuery = "  SELECT * FROM TRANSACTIONS T 
+                                WHERE T.OWNER = ? and T.type = ? ";
+        $stmt = $this->connection->prepare( $getOwnerDebtQuery );
+        $stmt->execute( [ $ownerId, 2 ] ); // Type 2 are the debts 
+        return $stmt->fetchAll() ?? null;
     }
 
 }

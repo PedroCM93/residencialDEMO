@@ -5,6 +5,7 @@
         <tr>
             <th>Folio</th>
             <th>Tipo</th>
+            <th>Monto</th>
             <th>Fecha</th>
             <th>Documento</th>
             <th>Acciones</th>
@@ -18,19 +19,26 @@
             $documentType = $receipt['DOCUMENTTYPE'];   
             $paymentDate = $receipt['PAYMENTDATE'];
             $document = $receipt['DOCUMENT'];
-            echo "  <td>$folio</td>
-                    <td>$documentType</td>
-                    <td>$paymentDate</td>
-                    <td>
-                        <button class='btn btn-success btn-sm btnReceiptExcel' data-receiptid='$folio' >
-                            <i class='fas fa-file-excel'></i> Descargar
-                        </button>
-                    </td>
-                    <td>
-                        <button class='btn btn-primary btn-sm'>
-                            <i class='fas fa-pencil'></i> Editar
-                        </button>
-                    </td>";
+            echo "  
+                    <tr>
+                        <td>$folio</td>
+                        <td>$documentType</td>
+                        <td>$" . number_format( $receipt['AMOUNT'], 2 ) . "</td>
+                        <td>$paymentDate</td>
+                        <td>
+                            <button class='btn btn-success btn-sm btnReceiptExcel' data-receiptid='$folio' >
+                                <i class='fas fa-file-excel'></i> Descargar
+                            </button>
+                        </td>
+                        <td>
+                            <button class='btn btn-info btn-sm text-white editReceipt' data-receiptid='$folio'>
+                                <i class='fa-solid fa-pencil'></i> Editar
+                            </button>
+                            <button class='btn btn-danger btn-sm deleteReceipt' data-receiptid='$folio'>
+                                <i class='fa-solid fa-eraser'></i> Eliminar
+                            </button>
+                        </td>
+                    </tr>";
         endforeach;
         ?>
     </tbody>

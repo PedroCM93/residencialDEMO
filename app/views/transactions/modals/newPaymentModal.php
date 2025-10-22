@@ -19,14 +19,14 @@
                 </div>
                 <div class="col-md-6">
                     <label for="concept" class="form-label">Concepto</label>
-                    <input type="text" class="form-control" id="concept">
+                    <select class="form-control" id="concept" name="concept"></select>
                 </div>
             </div>
 
             <div class="row mb-3">
                 <div class="col-md-6">
                     <label for="amount" class="form-label">Cantidad</label>
-                    <input type="number" class="form-control" id="amount" min="0" step="0.1">
+                    <input class="form-control" id="depositAmount">
                 </div>
                 <div class="col-md-6">
                     <label for="bankAccount" class="form-label">Cuenta bancaria</label>

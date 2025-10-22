@@ -61,7 +61,53 @@ class TransactionController{
         }
     }
 
+    public function getDebtConceptsByOwner(): void{
+        $ownerId = $_POST['ownerId'];
+        $ownerDebts = $this->myTransaction->getOwnerDebts($ownerId);
+        header('Content-Type: application/json');
+        echo json_encode($ownerDebts ?? []);
+    }
 
+    public function getReceiptData():void {
+        $receiptId = $_POST['receiptId'];
+        $receiptData = $this->myTransaction->findByFolio( $receiptId );
+        header('Content-Type: application/json');
+        echo json_encode( $receiptData ?? [] );
+    }   
+
+    public function update(): void {
+        $receiptData = $_POST;
+        $result = $this->myTransaction->edit( $receiptData, $receiptData['receiptId'] );
+        if( $result ){
+            echo json_encode([
+                "success" => true,
+                "message" => "Recibo actualizado con éxito!"
+            ]);
+        }
+        else{
+            echo json_encode([
+                "success" => false,
+                "message" => "No se pudo actualizar el recibo"
+            ]);
+        }
+    }
+
+    public function drop(): void{
+        $receiptFolio = $_POST['receiptId'];
+        $result = $this->myTransaction->delete( $receiptFolio );
+        if( $result ){
+            echo json_encode([
+                "success" => true,
+                "message" => "Recibo eliminado con éxito!"
+            ]);
+        }
+        else{
+            echo json_encode([
+                "success" => false,
+                "message" => "No se pudo eliminar el recibo"
+            ]);
+        }
+    }
 
 
 }

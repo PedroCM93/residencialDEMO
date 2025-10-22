@@ -39,7 +39,8 @@
                         <div class="row g-3 mb-3">
                             <div class="col-md-6">
                                 <label for="concept" class="form-label">Concepto</label>
-                                <input type="text" class="form-control" id="concept" placeholder="Ej. Pago de factura" required>
+                                <select name="concept" id="concept"></select>
+                                <!--<input type="text" class="form-control" id="concept" placeholder="Ej. Pago de factura" required> -->
                             </div>
                             <div class="col-md-6">
                                 <label for="amount" class="form-label">Monto</label>

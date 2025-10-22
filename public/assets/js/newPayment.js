@@ -3,6 +3,18 @@ document.addEventListener("DOMContentLoaded", function() {
     const params = new URLSearchParams(window.location.search);
     const tower = parseInt(params.get("tower"));
     const newPaymentModal = document.getElementById('newPaymentModal');
+
+        // ---- AutoNumeric setup ----
+        const money = new AutoNumeric('#depositAmount', {
+            currencySymbol: '$',
+            currencySymbolPlacement: 'p', // prefix
+            digitGroupSeparator: ',',
+            decimalCharacter: '.',
+            decimalPlaces: 2
+        });
+
+
+
     // When the modal is shown ( charge the data before shows the entire modal ) fetch and populate the data
     newPaymentModal.addEventListener('show.bs.modal', function (event) {
         const button = event.relatedTarget;
@@ -22,6 +34,34 @@ document.addEventListener("DOMContentLoaded", function() {
             ownerInput.value = ownerName;
             // adds new attribute to the input with the owner id
             ownerInput.setAttribute('data-ownerId', owner.ID);
+        });
+        // Get the concept options
+        fetch("index.php?controller=transaction&method=getDebtConceptsByOwner", {
+            method: "POST",
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body: new URLSearchParams({ ownerId: partnerId })
+        })
+        .then(response => response.json())
+        .then(debtConcepts => {
+            const conceptSelect = document.querySelector('#newPaymentModal #concept');
+            conceptSelect.innerHTML = '';
+            debtConcepts.forEach(concept => {
+                const option = document.createElement('option');
+                option.value = concept.ID;
+                // Get the dates values
+                const firstDate = concept.APPLIED_DATE;
+                const secondDate = concept.LIMIT_DATE;
+                // Now, use moment to format the dates and get the text of the month of the dates
+                const firstDateTextFormat = moment(firstDate, 'YYYY-MM-DD').format('MMMM YYYY');
+                const secondDateTextFormat = moment(secondDate, 'YYYY-MM-DD').format('MMMM YYYY');
+                // Now get the amount of the debt concept with the $ format
+                const amount = parseFloat(concept.AMOUNT).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+                const dateText = `${firstDateTextFormat} - ${secondDateTextFormat}`;
+                option.textContent = `${amount} || ${concept.CONCEPT} (${dateText})`;
+                conceptSelect.appendChild(option);
+            });
         });
 
         // Fill the payment method select
@@ -81,6 +121,12 @@ document.addEventListener("DOMContentLoaded", function() {
                 documentTypeSelect.appendChild(option);
             });
         });
+
+        // Set the installments number and adjust the amount based on the debt concept selected
+        
+
+    
+
     });
 
 
@@ -90,7 +136,8 @@ document.addEventListener("DOMContentLoaded", function() {
         const ownerInput = document.querySelector('#newPaymentModal #owner');
         const ownerId = ownerInput.getAttribute('data-ownerId');
         const concept = document.querySelector('#newPaymentModal #concept').value;
-        const amount = document.querySelector('#newPaymentModal #amount').value;
+        let amount = document.querySelector('#newPaymentModal #depositAmount').value;
+        amount = Math.abs(parseFloat(amount.replace(/[^0-9.-]+/g, "")));
         const bankAccount = document.querySelector('#newPaymentModal #bankAccount').value;
         const observations = document.querySelector('#newPaymentModal #observations').value;
         const paymentMethod = document.querySelector('#newPaymentModal #paymentMethod').value;
