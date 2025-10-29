@@ -1,24 +1,16 @@
 <?php
 
-// Incluye el autoloader de Composer
+// Include the autoload
 require __DIR__ . '../../../../vendor/autoload.php';
-
+//Then the classes 
 use PhpOffice\PhpSpreadsheet\IOFactory;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
 
-// --- 1. CONFIGURACIÓN DE ARCHIVOS ---
+//Indicates the file template to build the receipts
 $templateFileName = "../public/assets/templates/CollectionReceipt.xlsx";
 
-
-
-/*T.ID as RECEIPTID, O.NAME as OWNERNAME, CONCAT('D-',C.`NUMBER`) as CONDOMINIUMNUMBER ,OC.TOWER as TOWERNUMBER,
-        			O.ID as OWNERID, O.NAME as OWNERNAME, T.`DATE` as PAYMENTDATE, 'MXN' as CURRENCY, '1' as CURRENCYAMOUNT,
-        			T.AMOUNT as IMPORT, PM.`METHOD` as PAYMENTTYPE, '-' as REFERENCECONCEPT, BA.NAME as BANKACCOUNT,
-        			CONCAT(D.ABBREVIATION, '-', D.DOCUMENT) as DOCUMENTTYPE, if(T.CONCEPT != '', T.CONCEPT, '-') as CONCEPT, T.AMOUNT as PAIDCAPITAL,
-        			if(T.DISCOUNT is not null, T.DISCOUNT, 0 ) as DISCOUNT, T.CHARGE as SURCHARGE, T.CHARGE as SURCHARGEBALANCE, T.CHARGE as RECEIPTBALANCE*/
-
-// --- 2. DATOS FICTICIOS PARA LA GENERACIÓN (Solo el primer registro se usará) ---
+// Establish the data to display in the receipt
 $recordsToGenerate = [
     [
         'id' => $receiptData['RECEIPTID'],
@@ -46,10 +38,10 @@ $recordsToGenerate = [
 ];
 
 
-// Seleccionamos SOLO el primer registro para procesar.
+//Establish the record( the data )
 $record = $recordsToGenerate[0]; 
 
-// --- 3. CARGAR LA PLANTILLA XLSX ---
+// Load the template 
 try {
     $reader = IOFactory::createReader('Xlsx');
     $templateSpreadsheet = $reader->load($templateFileName);
@@ -58,35 +50,35 @@ try {
     die('Error al cargar la plantilla: ' . $e->getMessage() . "\nAsegúrate de que el archivo XLSX esté presente y se llame " . $templateFileName . ".\n");
 }
 
-// --- 4. PROCESAR LOS DATOS Y GENERAR EL ARCHIVO ---
 
-// Clonar la hoja de cálculo original
+
+// We'll clone the template to put the right data
 $newSpreadsheet = clone $templateSpreadsheet;
 $newSheet = $newSpreadsheet->getActiveSheet(); 
 
-// Obtener las coordenadas máximas de la hoja para iterar
+// Get the maximum row and column 
 $highestRow = $newSheet->getHighestRow();
 $highestColumn = $newSheet->getHighestColumn();
 $highestColumnIndex = Coordinate::columnIndexFromString($highestColumn);
 
-// Iterar sobre todas las celdas para buscar y reemplazar las variables
+// Search on all the xlsx ( the cloned one ) to replace the data
 for ($row = 1; $row <= $highestRow; $row++) {
     for ($col = 1; $col <= $highestColumnIndex; $col++) {
         
-        // Generar la coordenada de texto ('A1', 'B5', etc.)
+
         $columnString = Coordinate::stringFromColumnIndex($col);
         $cellCoordinate = $columnString . $row;
         
         $cell = $newSheet->getCell($cellCoordinate);
         $cellValue = $cell->getValue();
 
-        // Solo procesar valores de texto (cadenas de caracteres)
+        // Only process text string 
         if (is_string($cellValue)) {
             
             $updatedValue = $cellValue;
             $replacementOccurred = false;
 
-            // Reemplazar todas las variables ($...)
+            // This will do the data replacement
             foreach ($record as $key => $value) {
                 if (strpos($key, '$') === 0 && strpos($cellValue, $key) !== false) {
                     $updatedValue = str_replace($key, $value, $updatedValue);
@@ -101,13 +93,11 @@ for ($row = 1; $row <= $highestRow; $row++) {
     }
 }
 
-// --- 5. GUARDAR EL NUEVO ARCHIVO (XLSX) ---
-// El nombre del archivo se basa en el folio del único registro.
+// Puts some name on the generated xlsx file
 $outputFileName = 'ReciboCobranza_' . $record['$folioId'] . '.xlsx';
 
 
 // Clear output buffer
-
 if (ob_get_contents()) {
     ob_clean();
 }
