@@ -54,11 +54,17 @@ class Transaction{
                                         INNER JOIN Condominios_SubCondominios csc ON csc.Clave = r.Propiedad 
                                         ORDER BY p.RazonSocial ASC ";*/
         // Get the owners list, depend on the tower selected 
-        $getOwnersList = "  SELECT DISTINCT O.ID AS OWNERID, O.NAME AS OWNERNAME
+        /*$getOwnersList = "  SELECT DISTINCT O.ID AS OWNERID, O.NAME AS OWNERNAME
                             FROM OWNERS_CONDOMINIUMS OC
                             INNER JOIN OWNERS O ON O.ID = OC.OWNER 
                             WHERE TOWER = ?
-                            ORDER BY O.NAME ";
+                            ORDER BY O.NAME ";*/
+        $getOwnersList = "  SELECT DISTINCT O.ID AS OWNERID, O.NAME AS OWNERNAME, CONCAT('D-', C.NUMBER) AS CONDOMINUMNUMBER
+                            FROM OWNERS_CONDOMINIUMS OC
+                            INNER JOIN OWNERS O ON O.ID = OC.OWNER 
+                            INNER JOIN CONDOMINIUMS C ON C.ID = OC.CONDOMINIUM 
+                            WHERE TOWER = ?
+                            ORDER BY O.NAME " ;                           
         $stmt = $this->connection->prepare( $getOwnersList );
         $stmt->execute([ $towerNumber ]);
         return $stmt->fetchAll();
@@ -134,6 +140,29 @@ class Transaction{
         $stmt = $this->connection->prepare( $getOwnerDebtQuery );
         $stmt->execute( [ $ownerId, 2 ] ); // Type 2 are the debts 
         return $stmt->fetchAll() ?? null;
+    }
+
+
+    public function getReceiptData( int $receiptId ): ?array{
+        $getReceiptDataQuery = "    SELECT	T.ID as RECEIPTID, O.NAME as OWNERNAME, 
+                                            CONCAT('D-',C.`NUMBER`) as CONDOMINIUMNUMBER,OC.TOWER as TOWERNUMBER,
+                                            O.ID as OWNERID, O.NAME as OWNERNAME, T.`DATE` as PAYMENTDATE,'MXN' as CURRENCY, 
+                                            '1' as CURRENCYAMOUNT,T.AMOUNT as IMPORT, PM.`METHOD` as PAYMENTTYPE, '-' as REFERENCECONCEPT, 
+                                            BA.NAME as BANKACCOUNT,CONCAT(D.ABBREVIATION, '-', D.DOCUMENT) as DOCUMENTTYPE, 
+                                            if(T.CONCEPT != '', T.CONCEPT, '-') as CONCEPT, T.AMOUNT as PAIDCAPITAL,
+                                            if(T.DISCOUNT is not null, T.DISCOUNT, 0 ) as DISCOUNT, T.CHARGE as SURCHARGE, 
+                                            T.CHARGE as SURCHARGEBALANCE, T.CHARGE as RECEIPTBALANCE
+        	                        FROM TRANSACTIONS T
+                                    INNER JOIN OWNERS O ON O.ID = T.OWNER
+                                    INNER JOIN OWNERS_CONDOMINIUMS OC ON OC.OWNER =  O.ID 
+                                    INNER JOIN CONDOMINIUMS C ON C.ID  = OC.CONDOMINIUM 
+                                    INNER JOIN payment_methods PM ON PM.ID  = T.payment_method 
+                                    INNER JOIN BANK_ACCOUNTS BA ON BA.ID = T.BANK_ACCOUNT 
+                                    INNER JOIN DOCUMENTS D ON D.ID  = T.DOCUMENT_TYPE 
+                                    WHERE T.ID = ?";
+        $stmt = $this->connection->prepare( $getReceiptDataQuery );
+        $stmt->execute( [ $receiptId ] );
+        return $stmt->fetch() ?? null;
     }
 
 }

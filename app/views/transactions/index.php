@@ -78,8 +78,9 @@
                         foreach( $partners as $partner ):
                             $partnerId = $partner['OWNERID'];
                             $partnerName = $partner['OWNERNAME'];
+                            $partnerCondominium = $partner['CONDOMINUMNUMBER'];
                             echo "<tr>
-                                        <td>$partnerName</td>
+                                        <td>$partnerCondominium || $partnerName</td>
                                         <td class='text-center'>
                                             <button type='button' data-partnerid='$partnerId' class='btn btn-default btn-sm' data-bs-toggle='modal' data-bs-target='#partnerReceiptsModal'>
                                                 <i class='far fa-eye'></i> Ver

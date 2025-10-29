@@ -109,6 +109,20 @@ class TransactionController{
         }
     }
 
+    /*public function index(): void {
+        $towerNumber = $_GET['tower']; // Stoers the tower number 
+        $partners = $this->myTransaction->getOwnersAccounts($towerNumber);
+        //$partners = $this->myReceipt->getPartnersAccounts();
+        include_once( __DIR__ . "/../views/transactions/index.php");
+    }*/
+        
+    // Method that build the receipt xlsx document
+    public function getReceipt(): void {
+        $receiptData = $this->myTransaction->getReceiptData( $_POST['receiptId'] );
+        require_once( __DIR__ . "/../views/transactions/receiptExcelDocument.php");
+    }
+
+
 
 }
 

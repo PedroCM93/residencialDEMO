@@ -4,7 +4,28 @@ document.addEventListener("DOMContentLoaded", function(){
     new DataTable('#partnersReceiptsTable',{ 
         language: {
             url: "https://cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json" // For spanish text 
-        }
+        },
+        columnDefs: [
+            {
+                target: 0, // Target the first column ( the owner's name )
+                type: 'string',
+                render: function(data, type, row) {
+                    // For display, show the original data
+                    if (type === 'display') {
+                        return data;
+                    }
+                    
+                    // For sorting and filtering, extract only the name part after "||"
+                    if (type === 'sort' || type === 'filter') {
+                        // Split by "||" and take the second part, then trim whitespace
+                        const parts = data.split('||');
+                        return parts.length > 1 ? parts[1].trim() : data;
+                    }
+                    
+                    return data;
+                }
+            }
+        ]
     }); 
     
     // Declare the table for the owners receipts in order to handle the creation or destruction of the object
@@ -191,6 +212,42 @@ document.addEventListener("DOMContentLoaded", function(){
                         showAlert("Error", "Ocurrió un error al procesar la solicitud.", "error");
                     });
                 }
+            });
+        }
+    });
+
+    // For all the "btnReceiptExcel" buttons
+    document.addEventListener("click", function(event) {
+        const button = event.target.closest(".btnReceiptExcel");
+        if (button && partnersReceiptModal.contains(button)) {
+            const receiptId = button.getAttribute("data-receiptid");
+            // Get the tower number from the URL parameters ( tower )
+            /*const urlParams = new URLSearchParams(window.location.search);
+            const towerNumber = urlParams.get('tower');*/
+            
+            // Fetch request with the poa controller and the respective method to build the xlsx document 
+            fetch("?controller=transaction&method=getReceipt",{
+                method: "POST",
+                body: new URLSearchParams({ receiptId: receiptId }) // Send the poa id as parameter 
+            })
+            .then( response => {
+                if( !response.ok ){
+                    throw new Error("Error en la descarga del archivo");
+                }
+                return response.blob(); // Return the file in case there's no error 
+            })
+            .then( blob => { // If all good, then creates the object url, the a element and then download the file with the POA's name and it extension
+                const url = window.URL.createObjectURL( blob );
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `ReciboFolio${receiptId}.xlsx`;
+                document.body.appendChild( a );
+                a.click();
+                a.remove();
+                window.CryptoKey.revokeObjectURL(url); // Remove the element 
+            })
+            .catch( error => {
+                console.error("Error:", error )
             });
         }
     });
