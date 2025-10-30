@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recibo de Pago - COSTA VICTORIA RESORT AC</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            font-size: 10pt;
+        }
+
+        .container {
+            width: 680px; ; /* Ancho fijo para impresión A4 (aprox. 19cm) */
+            margin: 0 auto;
+            border: 1px solid #000;
+            padding: 10px;
+        }
+
+        /* --- Estilo de Cabecera (usando una tabla de 3 columnas para estabilidad) --- */
+        .header-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 5px;
+        }
+
+        .header-table td {
+            vertical-align: top;
+            padding: 0;
+        }
+
+        .address-info {
+            width: 45%;
+            line-height: 1.1;
+        }
+
+        .receipt-title {
+            width: 30%;
+            text-align: center;
+        }
+
+        .logo-container {
+            width: 25%;
+            text-align: right;
+        }
+
+        .address-info h1 {
+            font-size: 12pt;
+            margin: 0 0 3px 0;
+        }
+
+        .address-info p {
+            margin: 0;
+            font-size: 8.5pt;
+        }
+
+        .receipt-title p {
+            margin: 0;
+            font-size: 10pt;
+        }
+
+        .receipt-title h2 {
+            font-size: 14pt;
+            margin: 3px 0 0 0;
+            font-weight: bold;
+        }
+
+        .logo-container img {
+            max-width: 150px;
+            height: auto;
+        }
+
+        /* --- Seccion de Detalles (Tabla principal) --- */
+        .details-section table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed; /* CLAVE: Fuerza a la tabla a mantener el ancho */
+            word-wrap: break-word; /* Permite que el texto largo se rompa */
+            margin-bottom: 5px;
+        }
+
+        .details-section td {
+            border: 1px solid #000;
+            padding: 3px 5px;
+            text-align: left;
+            font-size: 9pt;
+            height: 18px; /* Altura mínima para legibilidad */
+        }
+
+        .details-section .label {
+            font-weight: bold;
+            background-color: #f2f2f2;
+            width: 15%; /* Ancho fijo para las etiquetas */
+            white-space: nowrap;
+        }
+        
+        /* Ajuste de anchos para la fila 2x4 columnas: Label(15%) Value(35%) Label(15%) Value(35%) */
+        .details-section tr:nth-child(1) td:nth-child(2),
+        .details-section tr:nth-child(3) td:nth-child(2) { width: 35%; } /* Value 1 */
+
+        .details-section tr:nth-child(1) td:nth-child(4),
+        .details-section tr:nth-child(3) td:nth-child(4) { width: 35%; } /* Value 2 */
+
+        /* Fila de Propietario: Label(15%) Value(85% - incluyendo OwnerName) */
+        .details-section tr:nth-child(2) td:nth-child(2) { width: 85%; } /* Value */
+
+        /* Fila de Importe: Label(15%) Value(85%) */
+        .details-section tr:nth-child(4) td:nth-child(2) { width: 85%; } /* Value */
+
+        /* Fila de Forma de Pago/Referencia: Label(15%) Value(35%) Label(15%) Value(35%) */
+        .details-section tr:nth-child(5) td:nth-child(4) { width: 35%; } /* Value $referenceConcept */
+        
+        /* Fila de Operacion/Banco: Label(15%) Value(35%) Label(15%) Value(35%) */
+        .details-section tr:nth-child(6) td:nth-child(2),
+        .details-section tr:nth-child(6) td:nth-child(4) { width: 35%; } /* Values */
+
+        .details-section .observations-box {
+            height: 30px;
+        }
+
+        /* --- Seccion de Documentos Pagados --- */
+        .documents-section h3 {
+            font-size: 10pt;
+            margin: 10px 0 5px 0;
+            font-weight: bold;
+        }
+
+        .documents-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed; /* CLAVE */
+        }
+
+        .documents-table th, .documents-table td {
+            border: 1px solid #000;
+            padding: 5px 3px;
+            text-align: center;
+            font-size: 8pt; 
+            vertical-align: middle;
+            word-wrap: break-word; 
+        }
+
+        .documents-table th {
+            background-color: #d3d3d3; /* Gris claro */
+            font-weight: bold;
+        }
+
+        /* Anchos fijos para 8 columnas (12.5% * 8 = 100%) */
+        .documents-table th, .documents-table td {
+            width: 12.5%; 
+        }
+
+        /* Alineación de datos numéricos a la derecha */
+        .documents-table td:nth-child(3),
+        .documents-table td:nth-child(4),
+        .documents-table td:nth-child(5),
+        .documents-table td:nth-child(6),
+        .documents-table td:nth-child(7),
+        .documents-table td:nth-child(8) {
+            text-align: right;
+        }
+
+        /* --- Sello y Notas --- */
+        .signature-section {
+            margin-top: 20px;
+            text-align: right;
+        }
+
+        .signature-box {
+            width: 35%;
+            margin-left: auto;
+            border-top: 1px solid #000;
+            text-align: center;
+            padding-top: 5px;
+        }
+
+        .signature-box p {
+            margin: 0;
+            font-size: 9pt;
+        }
+
+        .notes-section {
+            font-size: 9pt;
+            margin-top: 20px;
+            border: 1px solid #000; /* Borde alrededor de la sección de notas como en la imagen */
+            padding: 5px;
+        }
+
+        .notes-section p {
+            margin: 2px 0;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <table class="header-table">
+            <tr>
+                <td class="address-info">
+                    <h1>COSTA VICTORIA RESORT AC</h1>
+                    <p>CVR011115448</p>
+                    <p>COSTERA MIGUEL ALEMAN 3347</p>
+                    <p>ICACOS BASE NAVAL C.P.39860</p>
+                    <p>ACAPULCO DE JUAREZ, GUERRERO</p>
+                </td>
+                <td class="receipt-title">
+                    <p>TORRE $towerNumber</p>
+                    <h2>Recibo de Pago</h2>
+                </td>
+                <td class="logo-container">
+                    <img src="logo.png">
+                </td>
+            </tr>
+        </table>
+
+        <section class="details-section">
+            <table>
+                <tbody>
+                    <tr>
+                        <td class="label">Propiedad:</td>
+                        <td>$property</td>
+                        <td class="label">Seccion:</td>
+                        <td>Torre $section</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Propietario:</td>
+                        <td colspan="3">$ownerId $ownerName</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Fecha Pago:</td>
+                        <td>$paymentDate</td>
+                        <td class="label">Folio / Divisa:</td>
+                        <td>$folioId / $currency</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Importe:</td>
+                        <td colspan="3">$$import</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Forma de Pago:</td>
+                        <td>$paymentType</td>
+                        <td class="label">Referencia:</td>
+                        <td>$referenceConcept</td>
+                    </tr>
+                    <tr>
+                        <td class="label">No. Operacion:</td>
+                        <td>$id</td>
+                        <td class="label">Cta Banco:</td>
+                        <td>$bankAccount</td>
+                    </tr>
+                    <tr>
+                        <td class="label" colspan="4">Observaciones:</td>
+                    </tr>
+                    <tr>
+                        <td class="observations-box" colspan="4">&nbsp;</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="documents-section">
+            <h3>Detalle Documentos Pagados:</h3>
+            <table class="documents-table">
+                <thead>
+                    <tr>
+                        <th>Documento</th>
+                        <th>Concepto</th>
+                        <th>Importe</th>
+                        <th>Descuento Recibo</th>
+                        <th>Recargos Pagados</th>
+                        <th>Capital Pagado</th>
+                        <th>Saldo Recargo</th>
+                        <th>Saldo Recibo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>$document</td>
+                        <td>$concept</td>
+                        <td>$$import</td>
+                        <td>$$discount</td>
+                        <td>$$surcharge</td>
+                        <td>$$paidCapital</td>
+                        <td>$$surcharge</td>
+                        <td>$$receiptBalance</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="signature-section">
+            <div class="signature-box">
+                <p>Sello y Firma Caja</p>
+            </div>
+        </section>
+
+        <section class="notes-section">
+            <p>Notas: Se recibió comprobante del banco y se ha validado contra depositos bancarios.</p>
+            <p>Saldo Recargo despues de aplicación de pago.</p>
+            <p>Saldo Recibo incluye Capital y Recargos Acumulados sin pagar.</p>
+        </section>
+    </div>
+</body>
+</html>

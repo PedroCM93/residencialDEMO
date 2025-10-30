@@ -29,6 +29,11 @@
                             <button class='btn btn-success btn-sm btnReceiptExcel' data-receiptid='$folio' >
                                 <i class='fas fa-file-excel'></i> Descargar
                             </button>
+
+
+                            <button class='btn btn-success btn-sm btnReceiptPdf' data-receiptid='$folio' >
+                                <i class='fas fa-file-pdf'></i> Descargar
+                            </button>
                         </td>
                         <td>
                             <button class='btn btn-info btn-sm text-white editReceipt' data-receiptid='$folio'>

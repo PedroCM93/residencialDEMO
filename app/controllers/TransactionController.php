@@ -122,6 +122,11 @@ class TransactionController{
         require_once( __DIR__ . "/../views/transactions/receiptExcelDocument.php");
     }
 
+    public function getPDFReceipt(): void{
+        $receiptData = $this->myTransaction->getReceiptData( $_POST['receiptId'] );
+        require_once( __DIR__ . "/../views/transactions/receiptPdfDocument.php");
+    }
+
 
 
 }

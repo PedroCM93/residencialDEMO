@@ -253,6 +253,42 @@ document.addEventListener("DOMContentLoaded", function(){
     });
 
 
+        // For all the "btnReceiptPdf" buttons
+    document.addEventListener("click", function(event) {
+        const button = event.target.closest(".btnReceiptPdf");
+        if (button && partnersReceiptModal.contains(button)) {
+            const receiptId = button.getAttribute("data-receiptid");
+            // Get the tower number from the URL parameters ( tower )
+            /*const urlParams = new URLSearchParams(window.location.search);
+            const towerNumber = urlParams.get('tower');*/
+            
+            // Fetch request with the poa controller and the respective method to build the xlsx document 
+            fetch("?controller=transaction&method=getPDFReceipt",{
+                method: "POST",
+                body: new URLSearchParams({ receiptId: receiptId }) // Send the poa id as parameter 
+            })
+            .then( response => {
+                if( !response.ok ){
+                    throw new Error("Error en la descarga del archivo");
+                }
+                return response.blob(); // Return the file in case there's no error 
+            })
+            .then( blob => { // If all good, then creates the object url, the a element and then download the file with the POA's name and it extension
+                const url = window.URL.createObjectURL( blob );
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `ReciboFolio${receiptId}.pdf`;
+                document.body.appendChild( a );
+                a.click();
+                a.remove();
+                window.CryptoKey.revokeObjectURL(url); // Remove the element 
+            })
+            .catch( error => {
+                console.error("Error:", error )
+            });
+        }
+    });
+
     
 
 
