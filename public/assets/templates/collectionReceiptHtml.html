@@ -13,13 +13,13 @@
         }
 
         .container {
-            width: 680px; ; /* Ancho fijo para impresión A4 (aprox. 19cm) */
+            width: 680px; ;
             margin: 0 auto;
             border: 1px solid #000;
             padding: 10px;
         }
 
-        /* --- Estilo de Cabecera (usando una tabla de 3 columnas para estabilidad) --- */
+
         .header-table {
             width: 100%;
             border-collapse: collapse;
@@ -72,12 +72,11 @@
             height: auto;
         }
 
-        /* --- Seccion de Detalles (Tabla principal) --- */
         .details-section table {
             width: 100%;
             border-collapse: collapse;
-            table-layout: fixed; /* CLAVE: Fuerza a la tabla a mantener el ancho */
-            word-wrap: break-word; /* Permite que el texto largo se rompa */
+            table-layout: fixed; 
+            word-wrap: break-word; 
             margin-bottom: 5px;
         }
 
@@ -86,41 +85,36 @@
             padding: 3px 5px;
             text-align: left;
             font-size: 9pt;
-            height: 18px; /* Altura mínima para legibilidad */
+            height: 18px;
         }
 
         .details-section .label {
             font-weight: bold;
             background-color: #f2f2f2;
-            width: 15%; /* Ancho fijo para las etiquetas */
+            width: 15%; 
             white-space: nowrap;
         }
         
-        /* Ajuste de anchos para la fila 2x4 columnas: Label(15%) Value(35%) Label(15%) Value(35%) */
         .details-section tr:nth-child(1) td:nth-child(2),
-        .details-section tr:nth-child(3) td:nth-child(2) { width: 35%; } /* Value 1 */
+        .details-section tr:nth-child(3) td:nth-child(2) { width: 35%; }
 
         .details-section tr:nth-child(1) td:nth-child(4),
-        .details-section tr:nth-child(3) td:nth-child(4) { width: 35%; } /* Value 2 */
+        .details-section tr:nth-child(3) td:nth-child(4) { width: 35%; } 
 
-        /* Fila de Propietario: Label(15%) Value(85% - incluyendo OwnerName) */
-        .details-section tr:nth-child(2) td:nth-child(2) { width: 85%; } /* Value */
+        .details-section tr:nth-child(2) td:nth-child(2) { width: 85%; } 
 
-        /* Fila de Importe: Label(15%) Value(85%) */
-        .details-section tr:nth-child(4) td:nth-child(2) { width: 85%; } /* Value */
+        .details-section tr:nth-child(4) td:nth-child(2) { width: 85%; } 
 
-        /* Fila de Forma de Pago/Referencia: Label(15%) Value(35%) Label(15%) Value(35%) */
-        .details-section tr:nth-child(5) td:nth-child(4) { width: 35%; } /* Value $referenceConcept */
+        .details-section tr:nth-child(5) td:nth-child(4) { width: 35%; } 
         
-        /* Fila de Operacion/Banco: Label(15%) Value(35%) Label(15%) Value(35%) */
+
         .details-section tr:nth-child(6) td:nth-child(2),
-        .details-section tr:nth-child(6) td:nth-child(4) { width: 35%; } /* Values */
+        .details-section tr:nth-child(6) td:nth-child(4) { width: 35%; } 
 
         .details-section .observations-box {
             height: 30px;
         }
 
-        /* --- Seccion de Documentos Pagados --- */
         .documents-section h3 {
             font-size: 10pt;
             margin: 10px 0 5px 0;
@@ -130,7 +124,7 @@
         .documents-table {
             width: 100%;
             border-collapse: collapse;
-            table-layout: fixed; /* CLAVE */
+            table-layout: fixed; 
         }
 
         .documents-table th, .documents-table td {
@@ -143,16 +137,14 @@
         }
 
         .documents-table th {
-            background-color: #d3d3d3; /* Gris claro */
+            background-color: #d3d3d3; 
             font-weight: bold;
         }
 
-        /* Anchos fijos para 8 columnas (12.5% * 8 = 100%) */
         .documents-table th, .documents-table td {
             width: 12.5%; 
         }
 
-        /* Alineación de datos numéricos a la derecha */
         .documents-table td:nth-child(3),
         .documents-table td:nth-child(4),
         .documents-table td:nth-child(5),
@@ -162,7 +154,6 @@
             text-align: right;
         }
 
-        /* --- Sello y Notas --- */
         .signature-section {
             margin-top: 20px;
             text-align: right;
@@ -184,7 +175,7 @@
         .notes-section {
             font-size: 9pt;
             margin-top: 20px;
-            border: 1px solid #000; /* Borde alrededor de la sección de notas como en la imagen */
+            border: 1px solid #000; 
             padding: 5px;
         }
 
