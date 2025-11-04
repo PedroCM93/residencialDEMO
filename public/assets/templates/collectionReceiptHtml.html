@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recibo de Pago - DEMO RESIDENCIAL</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            font-size: 10pt;
+        }
+
+        .container {
+            width: 680px; ;
+            margin: 0 auto;
+            border: 1px solid #000;
+            padding: 10px;
+        }
+
+
+        .header-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 5px;
+        }
+
+        .header-table td {
+            vertical-align: top;
+            padding: 0;
+        }
+
+        .address-info {
+            width: 45%;
+            line-height: 1.1;
+        }
+
+        .receipt-title {
+            width: 30%;
+            text-align: center;
+        }
+
+        .logo-container {
+            width: 25%;
+            text-align: right;
+        }
+
+        .address-info h1 {
+            font-size: 12pt;
+            margin: 0 0 3px 0;
+        }
+
+        .address-info p {
+            margin: 0;
+            font-size: 8.5pt;
+        }
+
+        .receipt-title p {
+            margin: 0;
+            font-size: 10pt;
+        }
+
+        .receipt-title h2 {
+            font-size: 14pt;
+            margin: 3px 0 0 0;
+            font-weight: bold;
+        }
+
+        .logo-container img {
+            max-width: 150px;
+            height: auto;
+        }
+
+        .details-section table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed; 
+            word-wrap: break-word; 
+            margin-bottom: 5px;
+        }
+
+        .details-section td {
+            border: 1px solid #000;
+            padding: 3px 5px;
+            text-align: left;
+            font-size: 9pt;
+            height: 18px;
+        }
+
+        .details-section .label {
+            font-weight: bold;
+            background-color: #f2f2f2;
+            width: 15%; 
+            white-space: nowrap;
+        }
+        
+        .details-section tr:nth-child(1) td:nth-child(2),
+        .details-section tr:nth-child(3) td:nth-child(2) { width: 35%; }
+
+        .details-section tr:nth-child(1) td:nth-child(4),
+        .details-section tr:nth-child(3) td:nth-child(4) { width: 35%; } 
+
+        .details-section tr:nth-child(2) td:nth-child(2) { width: 85%; } 
+
+        .details-section tr:nth-child(4) td:nth-child(2) { width: 85%; } 
+
+        .details-section tr:nth-child(5) td:nth-child(4) { width: 35%; } 
+        
+
+        .details-section tr:nth-child(6) td:nth-child(2),
+        .details-section tr:nth-child(6) td:nth-child(4) { width: 35%; } 
+
+        .details-section .observations-box {
+            height: 30px;
+        }
+
+        .documents-section h3 {
+            font-size: 10pt;
+            margin: 10px 0 5px 0;
+            font-weight: bold;
+        }
+
+        .documents-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed; 
+        }
+
+        .documents-table th, .documents-table td {
+            border: 1px solid #000;
+            padding: 5px 3px;
+            text-align: center;
+            font-size: 8pt; 
+            vertical-align: middle;
+            word-wrap: break-word; 
+        }
+
+        .documents-table th {
+            background-color: #d3d3d3; 
+            font-weight: bold;
+        }
+
+        .documents-table th, .documents-table td {
+            width: 12.5%; 
+        }
+
+        .documents-table td:nth-child(3),
+        .documents-table td:nth-child(4),
+        .documents-table td:nth-child(5),
+        .documents-table td:nth-child(6),
+        .documents-table td:nth-child(7),
+        .documents-table td:nth-child(8) {
+            text-align: right;
+        }
+
+        .signature-section {
+            margin-top: 20px;
+            text-align: right;
+        }
+
+        .signature-box {
+            width: 35%;
+            margin-left: auto;
+            border-top: 1px solid #000;
+            text-align: center;
+            padding-top: 5px;
+        }
+
+        .signature-box p {
+            margin: 0;
+            font-size: 9pt;
+        }
+
+        .notes-section {
+            font-size: 9pt;
+            margin-top: 20px;
+            border: 1px solid #000; 
+            padding: 5px;
+        }
+
+        .notes-section p {
+            margin: 2px 0;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <table class="header-table">
+            <tr>
+                <td class="address-info">
+                    <h1>DEMO RESIDENCIAL</h1>
+                    <p>RFCABC123HOLAMUNDO</p>
+                    <p>UBICACIÓN FICTICIA DE DEMO</p>
+                    <p>CALLE FICTICIA DE DEMO</p>
+                    <p>CIUDAD DE DEMO, DEMO</p>
+                </td>
+                <td class="receipt-title">
+                    <p>TORRE $towerNumber</p>
+                    <h2>Recibo de Pago</h2>
+                </td>
+                <td class="logo-container">
+                    <img src="logo.png">
+                </td>
+            </tr>
+        </table>
+
+        <section class="details-section">
+            <table>
+                <tbody>
+                    <tr>
+                        <td class="label">Propiedad:</td>
+                        <td>$property</td>
+                        <td class="label">Seccion:</td>
+                        <td>Torre $section</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Propietario:</td>
+                        <td colspan="3">$ownerId $ownerName</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Fecha Pago:</td>
+                        <td>$paymentDate</td>
+                        <td class="label">Folio / Divisa:</td>
+                        <td>$folioId / $currency</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Importe:</td>
+                        <td colspan="3">$$import</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Forma de Pago:</td>
+                        <td>$paymentType</td>
+                        <td class="label">Referencia:</td>
+                        <td>$referenceConcept</td>
+                    </tr>
+                    <tr>
+                        <td class="label">No. Operacion:</td>
+                        <td>$id</td>
+                        <td class="label">Cta Banco:</td>
+                        <td>$bankAccount</td>
+                    </tr>
+                    <tr>
+                        <td class="label" colspan="4">Observaciones:</td>
+                    </tr>
+                    <tr>
+                        <td class="observations-box" colspan="4">&nbsp;</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="documents-section">
+            <h3>Detalle Documentos Pagados:</h3>
+            <table class="documents-table">
+                <thead>
+                    <tr>
+                        <th>Documento</th>
+                        <th>Concepto</th>
+                        <th>Importe</th>
+                        <th>Descuento Recibo</th>
+                        <th>Recargos Pagados</th>
+                        <th>Capital Pagado</th>
+                        <th>Saldo Recargo</th>
+                        <th>Saldo Recibo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>$document</td>
+                        <td>$concept</td>
+                        <td>$$import</td>
+                        <td>$$discount</td>
+                        <td>$$surcharge</td>
+                        <td>$$paidCapital</td>
+                        <td>$$surcharge</td>
+                        <td>$$receiptBalance</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="signature-section">
+            <div class="signature-box">
+                <p>Sello y Firma Caja</p>
+            </div>
+        </section>
+
+        <section class="notes-section">
+            <p>Notas: Se recibió comprobante del banco y se ha validado contra depositos bancarios.</p>
+            <p>Saldo Recargo despues de aplicación de pago.</p>
+            <p>Saldo Recibo incluye Capital y Recargos Acumulados sin pagar.</p>
+        </section>
+    </div>
+</body>
+</html>

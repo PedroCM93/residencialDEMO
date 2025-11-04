@@ -1,0 +1,68 @@
+/* Login Form Styles */
+.login-card {
+  background-color: var(--top-bar_color);  
+  padding: 30px 25px;  
+  outline: 1px solid var(--borderbottom-color);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  width: 350px;
+  max-width: 350px;
+  text-align: center;  
+  transition: transform 0.3s ease;
+}
+
+.login-card:hover {
+  transform: scale(1.02);
+}
+
+.login-title {
+  font-family: var(--title-font);
+  font-size: 1.4em;
+  margin-bottom: 20px;
+  color: var(--title-color);
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.login-form input {
+  padding: 12px 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-family: var(--text-font);
+  font-size: 1em;
+  outline: none;
+  transition: border 0.3s ease, background 0.3s ease;
+}
+
+.login-form input:focus {
+  border-color: var(--sysmax-blue);
+  background-color: #f0faff;
+}
+
+.login-form button {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--borderbottom-color);
+  color: var(--txt-color);
+  font-family: var(--text-font);
+  font-weight: bold;
+  font-size: 1em;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.login-form button:hover {
+  background-color: var(--sysmax-blue);
+  color: #fff;
+}
+
+/* Optional: Centered on screen in absence of other content */
+.costa-box {
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+}
