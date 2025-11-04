@@ -3,7 +3,7 @@
                     <div class="nav">
                         <div class="logo-wrapper">
                             <a href='?method=index'>
-                                <img src="../public/assets/img/LOGOCVR-transparente.png" alt="" width="85" height="85" class="logo">
+                                <img src="../public/assets/img/LOGODEMO.png" alt="" width="85" height="85" class="logo">
                             </a>
                             </div>            
                         <div class="client">

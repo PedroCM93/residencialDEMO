@@ -13,7 +13,6 @@ class Owner{
 
     // To get a receipt by the folio number
     public function findById( int $ownerId ): ?array{
-        //$findByIdQuery = "  SELECT * from Propietarios p WHERE IdPropietario = ?";
         $findByIdQuery = "  SELECT * FROM OWNERS WHERE ID = ? ";
         $stmt = $this->connection->prepare( $findByIdQuery );
         $stmt->execute( [ $ownerId ] );

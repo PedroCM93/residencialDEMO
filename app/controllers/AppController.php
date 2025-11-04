@@ -44,10 +44,7 @@ class AppController{
     public function openDashboard( ): void{
         $towerNumber = $_GET['towerNumber'] ;
         require_once( __DIR__ . "/../views/TowerDashboard.php");
-        //require_once( __DIR__ . "/../views/T" . $towerNumber . "Dashboard.php");
     }
-
-
 
     public function index():void{
         session_start();

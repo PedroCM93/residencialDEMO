@@ -12,7 +12,6 @@ class TransactionController{
     public function index(): void {
         $towerNumber = $_GET['tower']; // Stoers the tower number 
         $partners = $this->myTransaction->getOwnersAccounts($towerNumber);
-        //$partners = $this->myReceipt->getPartnersAccounts();
         include_once( __DIR__ . "/../views/transactions/index.php");
     }
 
@@ -108,13 +107,6 @@ class TransactionController{
             ]);
         }
     }
-
-    /*public function index(): void {
-        $towerNumber = $_GET['tower']; // Stoers the tower number 
-        $partners = $this->myTransaction->getOwnersAccounts($towerNumber);
-        //$partners = $this->myReceipt->getPartnersAccounts();
-        include_once( __DIR__ . "/../views/transactions/index.php");
-    }*/
         
     // Method that build the receipt xlsx document
     public function getReceipt(): void {

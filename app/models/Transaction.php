@@ -42,23 +42,6 @@ class Transaction{
     }
 
     public function getOwnersAccounts( int $towerNumber ): ?array{
-        /*$getAllPartnersAccountQuery = " SELECT DISTINCT P.IDPROPIETARIO AS PARTNERID, CONCAT( PC.ClaveCondominio ,' ', PC.Descripcion) AS CONDOMINIUM, P.RAZONSOCIAL  AS PARTNERNAME
-                                        FROM Cobros C
-                                        INNER JOIN Propietarios P ON P.IdPropietario = C.ClavePropietario 
-                                        INNER JOIN Propietarios_Condominios PC ON PC.ClavePropietario = P.IdPropietario 
-                                        ORDER BY PARTNERNAME ASC ";
-        /*$getAllPartnersAccountQuery = " SELECT DISTINCT P.RazonSocial AS PARTNERNAME,  p.IdPropietario AS PARTNERID
-                                        FROM Recibo r 
-                                        INNER JOIN Documento d ON d.Clave = r.ClaveDocumento 
-                                        INNER JOIN Propietarios p ON p.IdPropietario = r.ClavePropietario 
-                                        INNER JOIN Condominios_SubCondominios csc ON csc.Clave = r.Propiedad 
-                                        ORDER BY p.RazonSocial ASC ";*/
-        // Get the owners list, depend on the tower selected 
-        /*$getOwnersList = "  SELECT DISTINCT O.ID AS OWNERID, O.NAME AS OWNERNAME
-                            FROM OWNERS_CONDOMINIUMS OC
-                            INNER JOIN OWNERS O ON O.ID = OC.OWNER 
-                            WHERE TOWER = ?
-                            ORDER BY O.NAME ";*/
         $getOwnersList = "  SELECT DISTINCT O.ID AS OWNERID, O.NAME AS OWNERNAME, CONCAT('D-', C.NUMBER) AS CONDOMINUMNUMBER
                             FROM OWNERS_CONDOMINIUMS OC
                             INNER JOIN OWNERS O ON O.ID = OC.OWNER 
@@ -83,18 +66,6 @@ class Transaction{
         $deleteReceiptQuery = " DELETE FROM TRANSACTIONS WHERE ID = ? ";
         $stmt = $this->connection->prepare( $deleteReceiptQuery );
         return $stmt->execute( [ $receiptFolio ] );
-    }
-    // Insert a receipt 
-    public function insert( array $data ): bool {
-        $insertNewReceiptQuery = "  INSERT INTO Recibo( ClaveDocumento, Estatus, Fecha, DiasVencen, FechaVence, ClavePropietario, Divisa, TipoCambio, Subtotal, Descuento, 
-                                                        Total, TotalPartidas, Notas, Elaborado, Recargo, DescuentoPago, Saldo, Cargo, Propiedad, Consecutivo, FechaRecargo, abonos, 
-                                                        FechaAbono, RecargosAcumulados, SaldoInsoluto, SaldoRecargo)
-                                    VALUES( ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ";
-        $stmt = $this->connection->prepare( $insertNewReceiptQuery );
-        return $stmt->execute( [    $data['ClaveDocumento'], $data['Estatus'], $data['Fecha'], $data['DiasVencen'], $data['FechaVence'], $data['ClavePropietario'], $data['Divisa'], 
-                                    $data['TipoCambio'],$data['Subtotal'],$data['Descuento'], $data['Total'],$data['TotalPartidas'],$data['Notas'],
-                                    $data['Elaborado'], $data['Recargo'],$data['DescuentoPago'],$data['Saldo'],$data['Cargo'],$data['Propiedad'],$data['Consecutivo'],
-                                    $data['FechaRecargo'],$data['abonos'],$data['FechaAbono'],$data['RecargosAcumulados'],$data['SaldoInsoluto'],$data['SaldoRecargo'] ] );
     }
     // To get a receipt by the folio number
     public function findByFolio( int $receiptFolio ): ?array{

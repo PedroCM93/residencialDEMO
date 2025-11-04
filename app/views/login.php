@@ -6,17 +6,17 @@
   <link rel="stylesheet" href="../public/assets/css/styles.css">
   <link rel="stylesheet" href="../public/assets/css/loginForm.css">
   <link rel="stylesheet" href="../public/assets/css/bootstrap.min.css">
-  <title>COSTA VICTORIA RESORT</title>
+  <title>DEMO RESIDENCIAL</title>
 </head>
   <body>    
       <header class="topbar">
         <div class="container">
           <div class="nav">
             <div class="logo-wrapper">
-              <img src="../public/assets/img/LOGOCVR-transparente.png" alt="" width="85" height="85" class="logo">
+              <img src="../public/assets/img/LOGODEMOTRANSPARENTE.png" alt="" width="85" height="85" class="logo">
             </div>            
             <div class="client">
-              <p class="clientname">COSTA VICTORIA RESORT</p>
+              <p class="clientname">DEMO RESIDENCIAL</p>
             </div>
           </div>
         </div>
@@ -43,10 +43,9 @@
       <footer class="costa-footer">
         <div class="footer-con">
           <div class="footer-box">
-            <h3 class="costa-title">CONDOMINIO COSTA VICTORIA</h3>
-            <p class="costa-dir">Av. Costera Miguel Alemán 3347, Colonia Icacos-Base Naval, Acapulco, Gro.
-            C.P. 39860 
-            <p class="costa-tel">Tel. 0000000 | sistemas@costavicresort.com</p>           
+            <h3 class="costa-title">DEMO RESIDENCIAL</h3>
+            <p class="costa-dir">Dirección Ficticia Demo 
+            <p class="costa-tel">Tel. 123456789 | pedrocm93@outlook.com</p>           
           </div>
         </div>
       </footer>    
