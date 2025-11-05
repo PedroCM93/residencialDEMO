@@ -13,3 +13,38 @@ Ingresar al enlace dependiendo de tu servidor web. Por ejemplo, si lo montas en 
 localhost/demoresidencial/public
 
 ¡ Disfruta de la demo !
+
+
+
+// INSTRUCCIONES PARA LA API //
+
+
+Para consumir la API, suponiendo que montaste este repositorio en un entorno local, puedes acceder de esta manera:
+
+http://localhost/residencial/public/api.php
+
+Existen dos endpoints:
+
+getOwnerData => Para obtener información de propietarios ( Owners )
+getTransactionData => Para obtener información de transacciones ( Transactions )
+
+Para el endpoint de getOwnerData debes incluir el siguiente body:
+
+{
+	"endpoint": "getOwnerData",
+    "ownerId": ID
+}
+
+
+Donde ID es el ID del posible propietario. Este endpoint obtiene la información del propietario en caso de existir ( Status 200 ), y en caso contrario ( Status 404, no existe ) indicará el mensaje correspondiente de que el propietario no existe.
+
+
+Para en endpoint de getTransactionData debes incluir el siguiente body:
+
+{
+    "endpoint": "getTransactionData",
+    "transactionId": ID
+}
+
+Donde ID es el ID de la transacción. Este endpoint obtiene la información de la transacción en caso de existir ( Status 200 ), y en caso contrario ( Status 404, no existe ) indicará el mensaje correspondiente de que la transacción no existe.
+
